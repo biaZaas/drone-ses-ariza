@@ -1,0 +1,233 @@
+{
+ "bolunme": "arkaplan",
+ "test_kaynak_cakisma_orani": 0.3143,
+ "veri": {
+  "train": 33991,
+  "valid": 8632,
+  "test": 11326,
+  "ornekleme_hizi": 16000,
+  "mel_boyutu": [
+   64,
+   28
+  ]
+ },
+ "donanim": {
+  "islemci": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "torch": "2.15.0+cpu",
+  "cihaz": "cpu",
+  "is_parcacigi": 8
+ },
+ "temel_fft_rf": {
+  "dogruluk_9sinif": 0.5896,
+  "makro_f1_9sinif": 0.5833,
+  "dogruluk_3sinif": 0.7548,
+  "dogruluk_ikili": 0.8931,
+  "ariza_yakalama_orani": 0.9438,
+  "yanlis_alarm_orani": 0.5087,
+  "egitim_sn": 4.3
+ },
+ "cnn_logmel": {
+  "dogruluk_9sinif": 0.9356,
+  "makro_f1_9sinif": 0.9351,
+  "dogruluk_3sinif": 0.9773,
+  "dogruluk_ikili": 0.9808,
+  "ariza_yakalama_orani": 0.9923,
+  "yanlis_alarm_orani": 0.111,
+  "parametre": 211513,
+  "epoch": 20,
+  "egitim_sn": 793.0,
+  "cikarim_ms_ornek_cpu": 0.364,
+  "en_iyi_val_makro_f1": 0.9604
+ },
+ "cnn_gecmis": [
+  {
+   "epoch": 1,
+   "kayip": 1.6457,
+   "val_makro_f1": 0.5577,
+   "val_dogruluk": 0.5909
+  },
+  {
+   "epoch": 2,
+   "kayip": 1.0123,
+   "val_makro_f1": 0.8218,
+   "val_dogruluk": 0.8216
+  },
+  {
+   "epoch": 3,
+   "kayip": 0.7931,
+   "val_makro_f1": 0.749,
+   "val_dogruluk": 0.7557
+  },
+  {
+   "epoch": 4,
+   "kayip": 0.7412,
+   "val_makro_f1": 0.8256,
+   "val_dogruluk": 0.834
+  },
+  {
+   "epoch": 5,
+   "kayip": 0.6948,
+   "val_makro_f1": 0.8446,
+   "val_dogruluk": 0.8532
+  },
+  {
+   "epoch": 6,
+   "kayip": 0.6543,
+   "val_makro_f1": 0.894,
+   "val_dogruluk": 0.8949
+  },
+  {
+   "epoch": 7,
+   "kayip": 0.6227,
+   "val_makro_f1": 0.9137,
+   "val_dogruluk": 0.9164
+  },
+  {
+   "epoch": 8,
+   "kayip": 0.5971,
+   "val_makro_f1": 0.9193,
+   "val_dogruluk": 0.9193
+  },
+  {
+   "epoch": 9,
+   "kayip": 0.5723,
+   "val_makro_f1": 0.9038,
+   "val_dogruluk": 0.9032
+  },
+  {
+   "epoch": 10,
+   "kayip": 0.554,
+   "val_makro_f1": 0.8942,
+   "val_dogruluk": 0.8952
+  },
+  {
+   "epoch": 11,
+   "kayip": 0.5365,
+   "val_makro_f1": 0.9379,
+   "val_dogruluk": 0.9395
+  },
+  {
+   "epoch": 12,
+   "kayip": 0.5121,
+   "val_makro_f1": 0.9359,
+   "val_dogruluk": 0.9371
+  },
+  {
+   "epoch": 13,
+   "kayip": 0.5025,
+   "val_makro_f1": 0.9293,
+   "val_dogruluk": 0.9307
+  },
+  {
+   "epoch": 14,
+   "kayip": 0.4813,
+   "val_makro_f1": 0.9265,
+   "val_dogruluk": 0.9274
+  },
+  {
+   "epoch": 15,
+   "kayip": 0.4653,
+   "val_makro_f1": 0.9517,
+   "val_dogruluk": 0.9525
+  },
+  {
+   "epoch": 16,
+   "kayip": 0.4509,
+   "val_makro_f1": 0.9532,
+   "val_dogruluk": 0.9539
+  },
+  {
+   "epoch": 17,
+   "kayip": 0.4384,
+   "val_makro_f1": 0.958,
+   "val_dogruluk": 0.9586
+  },
+  {
+   "epoch": 18,
+   "kayip": 0.4285,
+   "val_makro_f1": 0.9583,
+   "val_dogruluk": 0.959
+  },
+  {
+   "epoch": 19,
+   "kayip": 0.4236,
+   "val_makro_f1": 0.9604,
+   "val_dogruluk": 0.9611
+  },
+  {
+   "epoch": 20,
+   "kayip": 0.4198,
+   "val_makro_f1": 0.9603,
+   "val_dogruluk": 0.961
+  }
+ ],
+ "cnn_sinif_raporu": {
+  "N": {
+   "precision": 0.9361525704809287,
+   "recall": 0.8889763779527559,
+   "f1-score": 0.9119547657512116,
+   "support": 1270.0
+  },
+  "MF1": {
+   "precision": 0.9183976261127597,
+   "recall": 0.9508448540706606,
+   "f1-score": 0.9343396226415094,
+   "support": 1302.0
+  },
+  "MF2": {
+   "precision": 0.8389012620638456,
+   "recall": 0.9641638225255973,
+   "f1-score": 0.8971814211988884,
+   "support": 1172.0
+  },
+  "MF3": {
+   "precision": 0.8704793944491169,
+   "recall": 0.8240445859872612,
+   "f1-score": 0.8466257668711656,
+   "support": 1256.0
+  },
+  "MF4": {
+   "precision": 0.890770533446232,
+   "recall": 0.8186770428015564,
+   "f1-score": 0.8532035685320357,
+   "support": 1285.0
+  },
+  "PC1": {
+   "precision": 0.9959579628132579,
+   "recall": 0.9983792544570502,
+   "f1-score": 0.9971671388101983,
+   "support": 1234.0
+  },
+  "PC2": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1-score": 1.0,
+   "support": 1290.0
+  },
+  "PC3": {
+   "precision": 0.9778305621536025,
+   "recall": 0.9809372517871326,
+   "f1-score": 0.979381443298969,
+   "support": 1259.0
+  },
+  "PC4": {
+   "precision": 0.9928853754940712,
+   "recall": 0.9984101748807631,
+   "f1-score": 0.9956401109789933,
+   "support": 1258.0
+  },
+  "accuracy": 0.9356348225322267,
+  "macro avg": {
+   "precision": 0.9357083652237572,
+   "recall": 0.9360481516069754,
+   "f1-score": 0.9350548708981079,
+   "support": 11326.0
+  },
+  "weighted avg": {
+   "precision": 0.9363387439510336,
+   "recall": 0.9356348225322267,
+   "f1-score": 0.9351914763905166,
+   "support": 11326.0
+  }
+ }
+}

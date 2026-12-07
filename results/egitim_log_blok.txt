@@ -1,0 +1,25 @@
+bölünme: blok; test örneklerinin kaynak kaydı eğitimde de olan oranı: 0.000
+train 32378, valid 10791, test 10780 örnek; mel (64, 28)
+FFT+RF test: {'dogruluk_9sinif': 0.5053, 'makro_f1_9sinif': 0.5029, 'dogruluk_3sinif': 0.6828, 'dogruluk_ikili': 0.8625, 'ariza_yakalama_orani': 0.9003, 'yanlis_alarm_orani': 0.4399, 'egitim_sn': 4.0}
+epoch  1  kayıp 1.6441  val F1 0.6187  (36 sn)
+epoch  2  kayıp 1.0339  val F1 0.7599  (72 sn)
+epoch  3  kayıp 0.8041  val F1 0.7726  (109 sn)
+epoch  4  kayıp 0.7455  val F1 0.7977  (144 sn)
+epoch  5  kayıp 0.6987  val F1 0.7879  (179 sn)
+epoch  6  kayıp 0.6620  val F1 0.7774  (216 sn)
+epoch  7  kayıp 0.6199  val F1 0.8156  (250 sn)
+epoch  8  kayıp 0.5933  val F1 0.8348  (285 sn)
+epoch  9  kayıp 0.5743  val F1 0.8341  (320 sn)
+epoch 10  kayıp 0.5555  val F1 0.8125  (355 sn)
+epoch 11  kayıp 0.5308  val F1 0.8738  (391 sn)
+epoch 12  kayıp 0.5174  val F1 0.8645  (425 sn)
+epoch 13  kayıp 0.4988  val F1 0.8860  (460 sn)
+epoch 14  kayıp 0.4806  val F1 0.8700  (497 sn)
+epoch 15  kayıp 0.4628  val F1 0.8916  (532 sn)
+epoch 16  kayıp 0.4532  val F1 0.8938  (570 sn)
+epoch 17  kayıp 0.4347  val F1 0.8957  (605 sn)
+epoch 18  kayıp 0.4277  val F1 0.8982  (641 sn)
+epoch 19  kayıp 0.4229  val F1 0.8995  (679 sn)
+epoch 20  kayıp 0.4169  val F1 0.8996  (714 sn)
+CNN test: {'dogruluk_9sinif': 0.8951, 'makro_f1_9sinif': 0.8956, 'dogruluk_3sinif': 0.9578, 'dogruluk_ikili': 0.9637, 'ariza_yakalama_orani': 0.9784, 'yanlis_alarm_orani': 0.1536, 'parametre': 211513, 'epoch': 20, 'egitim_sn': 714.2, 'cikarim_ms_ornek_cpu': 0.327, 'en_iyi_val_makro_f1': 0.8996}
+Kaydedildi: results/metrics_blok.json

@@ -1,0 +1,14 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+
+# Model ağırlıkları (train.py ile yeniden üretilir)
+*.pt
+models/
+.handoff/
+AGENTS.md
+datasets/
+runs/
+assets3d/
+tools/
