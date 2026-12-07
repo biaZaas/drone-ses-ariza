@@ -1,0 +1,38 @@
+{
+ "deney": "analiz",
+ "A": {
+  "n": 53949,
+  "normal_n": 5997,
+  "logmel_ort": 1.318,
+  "logmel_std": 1.889
+ },
+ "B": {
+  "n": 53979,
+  "normal_n": 5998,
+  "logmel_ort": 0.93,
+  "logmel_std": 2.151
+ },
+ "C": {
+  "n": 54000,
+  "normal_n": 6000,
+  "logmel_ort": 0.724,
+  "logmel_std": 1.943
+ },
+ "ariza_farki_drone_ici": {
+  "A": 3.085,
+  "B": 4.797,
+  "C": 2.877
+ },
+ "normal_farki_droneler_arasi": {
+  "A-B": 9.024,
+  "A-C": 10.8,
+  "B-C": 5.129
+ },
+ "drone_kimligi_rf_dogruluk": 0.9622,
+ "sure_sn": 11.9,
+ "donanim": {
+  "islemci": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "torch": "2.15.0+cpu",
+  "cihaz": "cpu"
+ }
+}

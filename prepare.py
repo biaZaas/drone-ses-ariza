@@ -5,7 +5,9 @@ arıza: N (normal), MF1-4 (motor arızası), PC1-4 (pervane kesiği)
 Bölünme: veri setinin kendi train/valid/test klasörleri (6:2:2) kullanılır.
 
 Çıktı: data/features_{split}.npz  (mel: N×64×T, hand: N×17, y9, y3, yon, dosya)
-Kullanım: python prepare.py --root data/raw --mic mic1 [--limit 0]
+       --tag B verilirse data/features_{split}_B.npz (drone A dosyalarının üzerine yazılmaz)
+Kullanım: python prepare.py --root data/raw/A --mic mic1 [--limit 0]
+          python prepare.py --root data/raw/B --mic mic1 --tag B
 """
 import argparse
 import re
@@ -41,6 +43,7 @@ def main():
     ap.add_argument('--mic', default='mic1', help='kullanılacak mikrofon alt klasörü')
     ap.add_argument('--limit', type=int, default=0, help='bölünme başına en fazla dosya (0 = hepsi)')
     ap.add_argument('--out', default='data')
+    ap.add_argument('--tag', default='', help='çıktı adı eki (ör. B -> features_train_B.npz)')
     args = ap.parse_args()
 
     files = [p for p in Path(args.root).rglob('*.wav') if args.mic in [x.lower() for x in p.parts]]
@@ -83,7 +86,7 @@ def main():
         T = min(m.shape[1] for m in mels)
         mel = np.stack([m[:, :T] for m in mels])
         np.savez_compressed(
-            Path(args.out) / f'features_{split}.npz',
+            Path(args.out) / f'features_{split}{"_" + args.tag if args.tag else ""}.npz',
             mel=mel, hand=np.stack(hands), y9=np.array(y9), y3=np.array(y3), yon=np.array(yon),
             dosya=np.array(names), sr=sr0,
         )

@@ -1,0 +1,50 @@
+  train: 2000/32400  (4 sn)
+  train: 4000/32400  (8 sn)
+  train: 6000/32400  (12 sn)
+  train: 8000/32400  (16 sn)
+  train: 10000/32400  (20 sn)
+  train: 12000/32400  (24 sn)
+  train: 14000/32400  (28 sn)
+  train: 16000/32400  (32 sn)
+  train: 18000/32400  (36 sn)
+  train: 20000/32400  (40 sn)
+  train: 22000/32400  (44 sn)
+  train: 24000/32400  (48 sn)
+  train: 26000/32400  (53 sn)
+  train: 28000/32400  (57 sn)
+  train: 30000/32400  (61 sn)
+  train: 32000/32400  (65 sn)
+train: 32400 dosya işlendi, 0 okunamadı, mel (32400, 64, 28), sr=16000, 78 sn
+  valid: 2000/10800  (5 sn)
+  valid: 4000/10800  (9 sn)
+  valid: 6000/10800  (14 sn)
+  valid: 8000/10800  (18 sn)
+  valid: 10000/10800  (23 sn)
+valid: 10786 dosya işlendi, 14 okunamadı, mel (10786, 64, 28), sr=16000, 29 sn
+  atlandı: B_B_MF3_684_DuckPond_305_snr=10.831063094535708.wav: Internal psf_fseek() failed.
+  atlandı: B_B_MF3_766_SportsComplex_378_snr=11.235221352480293.wav: Error : unknown error in flac decoder.
+  atlandı: B_C_N_707_WestDoor_240_snr=10.152649511479442.wav: Internal psf_fseek() failed.
+  atlandı: B_CC_MF3_8_SportsComplex_779_snr=14.498331680152027.wav: Internal psf_fseek() failed.
+  atlandı: B_CC_MF4_747_EoeunHill_55_snr=11.429662153802784.wav: Internal psf_fseek() failed.
+  atlandı: B_L_MF4_641_DuckPond_870_snr=14.432219550856429.wav: Error : unknown error in flac decoder.
+  atlandı: B_L_MF4_645_SportsComplex_1076_snr=11.449415448699328.wav: Internal psf_fseek() failed.
+  atlandı: B_L_MF4_664_WestDoor_481_snr=11.343854436612466.wav: Error : unknown error in flac decoder.
+  atlandı: B_L_MF4_714_WestDoor_264_snr=11.507609740672756.wav: Internal psf_fseek() failed.
+  atlandı: B_L_MF4_740_EoeunHill_883_snr=10.060224618088368.wav: Internal psf_fseek() failed.
+  atlandı: B_L_MF4_760_SportsComplex_239_snr=12.928131494906005.wav: Error : unknown error in flac decoder.
+  atlandı: B_R_MF4_644_WestDoor_704_snr=13.82880280459193.wav: Internal psf_fseek() failed.
+  atlandı: B_R_MF4_645_EoeunHill_790_snr=10.499972117931476.wav: Internal psf_fseek() failed.
+  atlandı: B_R_MF4_688_EoeunHill_413_snr=11.85417067233217.wav: Error : unknown error in flac decoder.
+  test: 2000/10800  (5 sn)
+  test: 4000/10800  (10 sn)
+  test: 6000/10800  (15 sn)
+  test: 8000/10800  (19 sn)
+  test: 10000/10800  (24 sn)
+test: 10793 dosya işlendi, 7 okunamadı, mel (10793, 64, 28), sr=16000, 30 sn
+  atlandı: B_B_N_88_DuckPond_302_snr=12.953648798419794.wav: Internal psf_fseek() failed.
+  atlandı: B_CC_MF3_0_EoeunHill_481_snr=12.348400413125297.wav: Internal psf_fseek() failed.
+  atlandı: B_CC_MF3_90_WestDoor_534_snr=13.320098017547451.wav: Internal psf_fseek() failed.
+  atlandı: B_F_MF4_94_SportsComplex_48_snr=11.371765926894234.wav: Internal psf_fseek() failed.
+  atlandı: B_F_MF4_95_SportsComplex_1129_snr=14.537953919359866.wav: Error : unknown error in flac decoder.
+  atlandı: B_F_MF4_96_SportsComplex_552_snr=10.76881656005117.wav: Internal psf_fseek() failed.
+  atlandı: B_L_PC3_93_ConstructionSite_509_snr=11.275140614405098.wav: Error : unknown error in flac decoder.

@@ -178,6 +178,46 @@ def plot_cm(y_true, y_pred, labels, path, title):
     plt.close(fig)
 
 
+def fit_cnn(tr, va, save_path, epochs=20, batch=128, lr=2e-3):
+    """CNN'i eğitir; doğrulama makro F1'i en iyi olan epoch'u save_path'e kaydeder ve geri yükler.
+    Normalizasyon (mu, sd) eğitim setinin log-mel istatistiğidir."""
+    mu, sd = tr['mel'].mean(), tr['mel'].std()
+    norm = lambda m: ((m - mu) / sd)[:, None].astype(np.float32)  # noqa: E731
+    Xtr, Xva = norm(tr['mel']), norm(va['mel'])
+    ytr = torch.from_numpy(tr['y9']).long()
+    model = SmallCNN()
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+    steps = epochs * int(np.ceil(len(Xtr) / batch))
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=steps)
+    best_f1, history = -1, []
+    t0 = time.time()
+    for ep in range(1, epochs + 1):
+        model.train()
+        perm = np.random.permutation(len(Xtr))
+        tot = 0.0
+        for i in range(0, len(perm), batch):
+            idx = perm[i:i + batch]
+            xb = torch.from_numpy(spec_augment(Xtr[idx].copy()))
+            loss = F.cross_entropy(model(xb), ytr[idx], label_smoothing=0.05)
+            opt.zero_grad()
+            loss.backward()
+            opt.step()
+            sched.step()
+            tot += loss.item() * len(idx)
+        va_pred = predict(model, Xva)
+        va_f1 = f1_score(va['y9'], va_pred, average='macro')
+        history.append({'epoch': ep, 'kayip': round(tot / len(Xtr), 4), 'val_makro_f1': round(float(va_f1), 4),
+                        'val_dogruluk': round(float(accuracy_score(va['y9'], va_pred)), 4)})
+        print(f'epoch {ep:2d}  kayıp {tot / len(Xtr):.4f}  val F1 {va_f1:.4f}  ({time.time() - t0:.0f} sn)', flush=True)
+        if va_f1 > best_f1:
+            best_f1 = va_f1
+            torch.save({'model': model.state_dict(), 'mu': float(mu), 'sd': float(sd), 'sr': int(tr['sr']),
+                        'classes': CLASSES9}, save_path)
+    train_sec = time.time() - t0
+    model.load_state_dict(torch.load(save_path)['model'])
+    return model, float(mu), float(sd), history, float(best_f1), train_sec
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--epochs', type=int, default=20)
@@ -222,42 +262,10 @@ def main():
     plot_cm(te['y9'], rf_pred, CLASSES9, RES / f'karisiklik_fft_rf_{tag}.png', 'FFT özellikleri + Random Forest (test)')
 
     # ---------- 2) Log-mel spektrogram + küçük CNN ----------
-    mu, sd = tr['mel'].mean(), tr['mel'].std()
-    norm = lambda m: ((m - mu) / sd)[:, None].astype(np.float32)  # noqa: E731
-    Xtr, Xva, Xte = norm(tr['mel']), norm(va['mel']), norm(te['mel'])
-    ytr = torch.from_numpy(tr['y9']).long()
-    model = SmallCNN()
+    model, mu, sd, history, best_f1, train_sec = fit_cnn(tr, va, MODELS / f'cnn_{tag}.pt',
+                                                         args.epochs, args.batch, args.lr)
     n_params = sum(p.numel() for p in model.parameters())
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
-    steps = args.epochs * int(np.ceil(len(Xtr) / args.batch))
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=steps)
-    best_f1, history = -1, []
-    t0 = time.time()
-    for ep in range(1, args.epochs + 1):
-        model.train()
-        perm = np.random.permutation(len(Xtr))
-        tot = 0.0
-        for i in range(0, len(perm), args.batch):
-            idx = perm[i:i + args.batch]
-            xb = torch.from_numpy(spec_augment(Xtr[idx].copy()))
-            loss = F.cross_entropy(model(xb), ytr[idx], label_smoothing=0.05)
-            opt.zero_grad()
-            loss.backward()
-            opt.step()
-            sched.step()
-            tot += loss.item() * len(idx)
-        va_pred = predict(model, Xva)
-        va_f1 = f1_score(va['y9'], va_pred, average='macro')
-        history.append({'epoch': ep, 'kayip': round(tot / len(Xtr), 4), 'val_makro_f1': round(float(va_f1), 4),
-                        'val_dogruluk': round(float(accuracy_score(va['y9'], va_pred)), 4)})
-        print(f'epoch {ep:2d}  kayıp {tot / len(Xtr):.4f}  val F1 {va_f1:.4f}  ({time.time() - t0:.0f} sn)', flush=True)
-        if va_f1 > best_f1:
-            best_f1 = va_f1
-            torch.save({'model': model.state_dict(), 'mu': float(mu), 'sd': float(sd), 'sr': int(tr['sr']),
-                        'classes': CLASSES9}, MODELS / f'cnn_{tag}.pt')
-    train_sec = time.time() - t0
-    ck = torch.load(MODELS / f'cnn_{tag}.pt')
-    model.load_state_dict(ck['model'])
+    Xte = ((te['mel'] - mu) / sd)[:, None].astype(np.float32)
     cnn_pred = predict(model, Xte)
     t1 = time.time()
     predict(model, Xte[:1000])

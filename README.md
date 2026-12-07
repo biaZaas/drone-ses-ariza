@@ -4,7 +4,7 @@ Bir quadcopter'ın çalışma sesinden **motor arızasını ve kesik pervaneyi**
 
 Bu proje, Araç Arıza Tespit web uygulamamdaki (ayrı, yayımlanmamış proje) FFT tabanlı ses analizinin drone'a taşınmış ve öğrenen bir modele dönüştürülmüş halidir. Uygulamadaki el yapımı FFT özellikleri (spektral merkez, düzlük, bant enerjileri, baskın frekans, darbe yoğunluğu) burada **temel model** olarak kullanıldı ve log-mel spektrogram üzerinde eğitilen küçük bir **CNN** ile karşılaştırıldı.
 
-**Anahtar kavramlar:** sinyal işleme, FFT, STFT, mel spektrogram, evrişimli sinir ağı (CNN), derin öğrenme, PyTorch, veri sızıntısı analizi, alan kayması (domain shift).
+**Anahtar kavramlar:** sinyal işleme, FFT, STFT, mel spektrogram, evrişimli sinir ağı (CNN), derin öğrenme, PyTorch, veri sızıntısı analizi, alan kayması (domain shift), farklı drone'a genelleme.
 
 ## Sonuç özeti (ölçülen)
 
@@ -19,6 +19,7 @@ En katı testte (**zaman bloğu bölünmesi**, aşağıda açıklanıyor) test s
 - **Pervane kesikleri** neredeyse kusursuz ayrılıyor (F1 0,95–1,00). Pervane kesiği belirgin bir dengesizlik ve harmonik deseni üretiyor.
 - En zor sınıflar **motor 3 ve motor 4** (F1 0,75 ve 0,79). Model bu ikisini birbirine karıştırıyor; motor 3 kayıtlarının %19'u motor 4 olarak tahmin edildi.
 - Yanlış alarm oranı (%15,4) gerçek kullanım için yüksek. Aşağıdaki "Sınırlamalar" bölümüne bakın.
+- **Model drone'a özgü:** aynı CNN görmediği bir drone'da 9 sınıfta %26'ya düşüyor; iki drone ile eğitince üçüncüde %34. Ayrıntılar "Farklı drone'a genelleme" bölümünde.
 
 ## Veri seti
 
@@ -76,9 +77,55 @@ Karışıklık matrisleri `results/karisiklik_*_{bölünme}.png`, tüm sayılar 
 
 ![CNN karışıklık matrisi, blok bölünmesi](results/karisiklik_cnn_blok.png)
 
+## Farklı drone'a genelleme
+
+Yukarıdaki tüm sonuçlar **tek bir drone'da** (A) ölçüldü. Veri setinde aynı protokolle kaydedilmiş iki drone daha var (B ve C, mikrofon 1, her biri 54.000 kayıt; B'de 21 dosya okunamadı). İki deney yapıldı (`cross_drone.py`):
+
+1. **A → B, C:** A'da `blok` bölünmesiyle eğitilmiş modeller, B ve C'nin **tüm** kayıtlarında test edildi.
+2. **A+B → C:** A ve B'nin `blok` eğitim kısımlarıyla (64.771 kayıt) yeni CNN ve RF eğitildi, C'nin tüm kayıtlarında test edildi.
+
+CNN ayrıca "hedef normalizasyonu" ile de değerlendirildi: log-mel, eğitim setinin değil test drone'unun kendi ortalama/std'siyle normalize edildi (etiket kullanılmayan basit bir alan uyarlaması).
+
+| Eğitim | Test | Yöntem | 9 sınıf | Makro F1 | 3 sınıf | Arıza yakalama | Yanlış alarm |
+|---|---|---|---|---|---|---|---|
+| A | A (blok test) | FFT + RF | %50,5 | 0,503 | %68,3 | %90,0 | %44,0 |
+| A | A (blok test) | CNN | %89,5 | 0,896 | %95,8 | %97,8 | %15,4 |
+| A | **B (tümü)** | FFT + RF | %19,7 | 0,172 | %45,8 | %83,6 | %60,7 |
+| A | **B (tümü)** | CNN | %25,7 | 0,176 | %58,5 | %68,0 | %26,6 |
+| A | **B (tümü)** | CNN, hedef normalizasyonu | %28,8 | 0,211 | %57,8 | %65,0 | %15,9 |
+| A | **C (tümü)** | FFT + RF | %15,1 | 0,094 | %40,5 | %75,3 | %59,9 |
+| A | **C (tümü)** | CNN | %26,5 | 0,224 | %57,5 | %84,8 | %67,7 |
+| A | **C (tümü)** | CNN, hedef normalizasyonu | %22,1 | 0,161 | %52,9 | %74,4 | %48,9 |
+| A+B | A (blok test) | CNN | %88,1 | 0,883 | %95,7 | %97,8 | %15,5 |
+| A+B | B (blok test) | CNN | %84,3 | 0,844 | %92,6 | %97,1 | %36,0 |
+| A+B | **C (tümü)** | FFT + RF | %14,7 | 0,104 | %41,4 | %89,1 | %86,0 |
+| A+B | **C (tümü)** | CNN | **%34,4** | **0,335** | **%68,9** | %95,6 | %92,4 |
+| A+B | **C (tümü)** | CNN, hedef normalizasyonu | %32,6 | 0,303 | %58,9 | %82,2 | %69,1 |
+
+9 sınıfta şans düzeyi yaklaşık %11. Tüm sayılar `results/capraz_drone/*/metrics.json`, karışıklık matrisleri aynı klasörlerde.
+
+**Sonuç: model drone'a özgü. Başka bir drone'da kullanılabilir değil.**
+
+- Tek drone'da %89,5 olan CNN, görmediği drone'da **%26 civarına** düşüyor. Motor arızalarında (MF1–MF4) sınıf F1'i 0–0,25 arasında; model hangi motorun arızalı olduğunu artık bilemiyor.
+- İkinci drone'u eğitime eklemek (A+B) C'de 9 sınıfı %34,4'e çıkarıyor. Asıl kazanç **pervane kesiklerinde**: C'de PC1 F1 0,74, PC2 F1 0,94. Motor arızaları yine 0,13–0,18'de kalıyor.
+- A+B modeli C'de arızaların %95,6'sını yakalıyor, ama **normal uçuşların %92,4'ünü de arızalı sanıyor**. Yani "arıza var" çıktısı C'de hiçbir bilgi taşımıyor. (Normal/arızalı doğruluğu %85,9 görünüyor, ama bu yalnızca kayıtların 8/9'unun arızalı olmasından kaynaklanıyor.)
+- Hedef normalizasyonu tutarlı bir iyileşme sağlamıyor: A → B'de +3 puan, A → C'de −4 puan. Sorun basit bir ses seviyesi/kazanç farkı değil.
+- El yapımı FFT özellikleri (RF) her drone değişiminde neredeyse şans düzeyine iniyor.
+
+**Neden?** (`cross_drone.py --exp analiz`)
+
+![Droneler arası spektrum farkı](results/capraz_drone/analiz/drone_spektrum_farki.png)
+
+- Normal uçuşta spektrumun ana tepesi A'da yaklaşık **280 Hz**, B ve C'de yaklaşık **240 Hz**'te; ikinci harmonik de 580 Hz yerine 530 Hz civarında. Bu tepeler motor/pervane dönüş hızından geliyor ve drone'dan drone'a değişiyor.
+- Normal sınıfın ortalama log-mel profili için: droneler arası uzaklık (A-B 9,0; A-C 10,8; B-C 5,1), aynı drone içinde arızalı ile normal arasındaki ortalama uzaklığın (A 3,1; B 4,8; C 2,9) **2–3 katı**. Yani "hangi drone" farkı, "hangi arıza" farkından daha büyük.
+- 17 el yapımı özellikten kaydın hangi drone'dan geldiği **%96,2** doğrulukla tahmin edilebiliyor (Random Forest, 5 katlı çapraz doğrulama).
+- Model arızayı belirli frekans bantlarındaki desenlerle öğreniyor. Harmonikler başka bir drone'da kayınca aynı desen başka bantlara düşüyor. B ile C birbirine A'dan daha yakın (5,1), bu yüzden B'yi eklemek C'de yardımcı oluyor ama yetmiyor.
+
+**Ne yapılabilir (denenmedi):** motor dönüş hızına göre normalize edilmiş özellikler (ör. spektrumu ana harmoniğe göre ölçekleme / order tracking), drone başına birkaç dakikalık normal uçuş kaydıyla kalibrasyon veya ince ayar, daha çok sayıda drone ile eğitim, frekans kaymasına karşı veri artırma (pitch shift). 3 drone'luk bu veri setiyle, görülmemiş bir drone'a genellemenin ancak 1 drone ile (C) test edilebildiğini de not etmek gerekir.
+
 ## Sınırlamalar
 
-- **Tek drone, tek mikrofon.** Yalnızca drone A ve mikrofon 1 kullanıldı. **Farklı bir drone'a genelleme test edilmedi**. Veri setinde drone B ve C de var (her biri ~2,5 GB); bir sonraki adım, A'da eğitip B/C'de test etmek.
+- **Drone'a özgü model.** Ana sonuçlar drone A ve mikrofon 1 ile. Başka bir drone'da 9 sınıf doğruluk %26–34'e, yanlış alarm %92'ye kadar çıkıyor (yukarıdaki "Farklı drone'a genelleme" bölümü). Sahada her drone tipi için ayrı veri/kalibrasyon gerekir.
 - **Yankısız oda kaydı + yapay gürültü.** Gerçek açık hava uçuşunda rüzgâr, yankı ve mikrofon titreşimi var; gerçek sahada performans muhtemelen daha düşük olur.
 - **Yanlış alarm oranı yüksek** (en katı testte %15,4). Sahada kullanmak için tek 0,5 sn'lik pencere yerine birkaç pencerenin oylamasıyla karar vermek, ya da arıza eşiğini doğrulama setinde ayarlamak gerekir.
 - Arıza türleri, veri setindeki kontrollü arızalarla sınırlı (motor arızası, pervane kesiği). Rulman aşınması, gevşek gövde gibi arızalar veri setinde yok.
@@ -106,9 +153,25 @@ cd ..\..
 
 ```powershell
 $env:PYTHONIOENCODING="utf-8"
-.\.venv\Scripts\python.exe prepare.py --root data/raw --mic mic1
+.\.venv\Scripts\python.exe prepare.py --root data/raw/A --mic mic1
 .\.venv\Scripts\python.exe train.py --epochs 20 --split blok      # resmi | grup | blok | arkaplan
 .\.venv\Scripts\python.exe figures.py
+```
+
+Farklı drone'a genelleme (drone B ve C, her biri ~2,5 GB; önce `blok` modeli eğitilmiş olmalı):
+
+```powershell
+cd data\raw
+curl.exe -L -C - -o drone_B.tar "https://zenodo.org/api/records/7779574/files/drone_B.tar/content"
+curl.exe -L -C - -o drone_C.tar "https://zenodo.org/api/records/7779574/files/drone_C.tar/content"
+tar -xf drone_B.tar "B/train/mic1" "B/valid/mic1" "B/test/mic1"
+tar -xf drone_C.tar "C/train/mic1" "C/valid/mic1" "C/test/mic1"
+cd ..\..
+.\.venv\Scripts\python.exe prepare.py --root data/raw/B --mic mic1 --tag B
+.\.venv\Scripts\python.exe prepare.py --root data/raw/C --mic mic1 --tag C
+.\.venv\Scripts\python.exe cross_drone.py --exp a_to_bc --name a_to_bc
+.\.venv\Scripts\python.exe cross_drone.py --exp ab_to_c --name ab_to_c   # CPU'da ~21 dk
+.\.venv\Scripts\python.exe cross_drone.py --exp analiz --name analiz
 ```
 
 Tek bir kaydı sınıflandırma (0,5 sn'den uzun kayıtlar pencerelere bölünür, olasılıkların ortalaması alınır):
@@ -124,6 +187,7 @@ Tek bir kaydı sınıflandırma (0,5 sn'den uzun kayıtlar pencerelere bölünü
 | `features.py` | STFT, mel filtre bankası, log-mel ve 17 el yapımı FFT özelliği (NumPy) |
 | `prepare.py` | Dosya adlarından etiketleri çıkarır, özellikleri `data/features_*.npz` olarak kaydeder |
 | `train.py` | FFT+RF temel modeli ve CNN; 4 bölünme; metrikler ve karışıklık matrisleri |
+| `cross_drone.py` | Farklı drone'a genelleme deneyleri (A → B/C, A+B → C) ve alan kayması analizi |
 | `predict.py` | Eğitilmiş CNN ile bir ses dosyasını sınıflandırır |
 | `figures.py` | README görselleri |
 | `results/` | Ölçülen metrikler (JSON), eğitim çıktıları, grafikler |

@@ -1,0 +1,424 @@
+{
+ "deney": "ab_to_c",
+ "egitim": "A + B (blok bölünmesi eğitim kısımları)",
+ "cnn_model": "models/cnn_AB_blok_ab_to_c.pt",
+ "egitim_ornek": 64771,
+ "epoch": 20,
+ "egitim_sn": 1229.4,
+ "en_iyi_val_makro_f1": 0.8833,
+ "cnn_gecmis": [
+  {
+   "epoch": 1,
+   "kayip": 1.509,
+   "val_makro_f1": 0.6101,
+   "val_dogruluk": 0.6197
+  },
+  {
+   "epoch": 2,
+   "kayip": 1.0362,
+   "val_makro_f1": 0.6807,
+   "val_dogruluk": 0.6906
+  },
+  {
+   "epoch": 3,
+   "kayip": 0.8701,
+   "val_makro_f1": 0.7522,
+   "val_dogruluk": 0.7533
+  },
+  {
+   "epoch": 4,
+   "kayip": 0.7983,
+   "val_makro_f1": 0.6258,
+   "val_dogruluk": 0.6452
+  },
+  {
+   "epoch": 5,
+   "kayip": 0.7439,
+   "val_makro_f1": 0.5119,
+   "val_dogruluk": 0.5379
+  },
+  {
+   "epoch": 6,
+   "kayip": 0.7124,
+   "val_makro_f1": 0.7193,
+   "val_dogruluk": 0.7259
+  },
+  {
+   "epoch": 7,
+   "kayip": 0.6787,
+   "val_makro_f1": 0.8002,
+   "val_dogruluk": 0.801
+  },
+  {
+   "epoch": 8,
+   "kayip": 0.6407,
+   "val_makro_f1": 0.8055,
+   "val_dogruluk": 0.8075
+  },
+  {
+   "epoch": 9,
+   "kayip": 0.6183,
+   "val_makro_f1": 0.8079,
+   "val_dogruluk": 0.8087
+  },
+  {
+   "epoch": 10,
+   "kayip": 0.5966,
+   "val_makro_f1": 0.8284,
+   "val_dogruluk": 0.8266
+  },
+  {
+   "epoch": 11,
+   "kayip": 0.5857,
+   "val_makro_f1": 0.8576,
+   "val_dogruluk": 0.8576
+  },
+  {
+   "epoch": 12,
+   "kayip": 0.5569,
+   "val_makro_f1": 0.8646,
+   "val_dogruluk": 0.8647
+  },
+  {
+   "epoch": 13,
+   "kayip": 0.5407,
+   "val_makro_f1": 0.842,
+   "val_dogruluk": 0.8405
+  },
+  {
+   "epoch": 14,
+   "kayip": 0.5276,
+   "val_makro_f1": 0.8652,
+   "val_dogruluk": 0.8648
+  },
+  {
+   "epoch": 15,
+   "kayip": 0.5083,
+   "val_makro_f1": 0.8633,
+   "val_dogruluk": 0.8616
+  },
+  {
+   "epoch": 16,
+   "kayip": 0.4886,
+   "val_makro_f1": 0.8738,
+   "val_dogruluk": 0.8742
+  },
+  {
+   "epoch": 17,
+   "kayip": 0.4783,
+   "val_makro_f1": 0.8788,
+   "val_dogruluk": 0.8788
+  },
+  {
+   "epoch": 18,
+   "kayip": 0.4684,
+   "val_makro_f1": 0.8833,
+   "val_dogruluk": 0.8825
+  },
+  {
+   "epoch": 19,
+   "kayip": 0.4603,
+   "val_makro_f1": 0.8793,
+   "val_dogruluk": 0.8788
+  },
+  {
+   "epoch": 20,
+   "kayip": 0.4563,
+   "val_makro_f1": 0.883,
+   "val_dogruluk": 0.8824
+  }
+ ],
+ "sonuclar": {
+  "A_blok_test": {
+   "fft_rf": {
+    "dogruluk_9sinif": 0.4994,
+    "makro_f1_9sinif": 0.496,
+    "dogruluk_3sinif": 0.6802,
+    "dogruluk_ikili": 0.8589,
+    "ariza_yakalama_orani": 0.9027,
+    "yanlis_alarm_orani": 0.4917,
+    "n": 10780,
+    "sinif_f1": {
+     "N": 0.4447,
+     "MF1": 0.314,
+     "MF2": 0.5686,
+     "MF3": 0.3252,
+     "MF4": 0.4233,
+     "PC1": 0.3646,
+     "PC2": 0.9318,
+     "PC3": 0.3883,
+     "PC4": 0.7036
+    },
+    "tahmin_dagilimi": {
+     "N": 0.1429,
+     "MF1": 0.1004,
+     "MF2": 0.1236,
+     "MF3": 0.1092,
+     "MF4": 0.1483,
+     "PC1": 0.0712,
+     "PC2": 0.1189,
+     "PC3": 0.0889,
+     "PC4": 0.0966
+    }
+   },
+   "cnn_egitim_norm": {
+    "dogruluk_9sinif": 0.8811,
+    "makro_f1_9sinif": 0.8826,
+    "dogruluk_3sinif": 0.9567,
+    "dogruluk_ikili": 0.963,
+    "ariza_yakalama_orani": 0.9778,
+    "yanlis_alarm_orani": 0.1553,
+    "n": 10780,
+    "sinif_f1": {
+     "N": 0.8353,
+     "MF1": 0.8573,
+     "MF2": 0.8745,
+     "MF3": 0.7407,
+     "MF4": 0.7678,
+     "PC1": 0.9834,
+     "PC2": 0.9992,
+     "PC3": 0.9368,
+     "PC4": 0.9481
+    },
+    "tahmin_dagilimi": {
+     "N": 0.1136,
+     "MF1": 0.0962,
+     "MF2": 0.1077,
+     "MF3": 0.0961,
+     "MF4": 0.1513,
+     "PC1": 0.1073,
+     "PC2": 0.111,
+     "PC3": 0.1133,
+     "PC4": 0.1034
+    }
+   },
+   "cnn_hedef_norm": {
+    "dogruluk_9sinif": 0.8356,
+    "makro_f1_9sinif": 0.8413,
+    "dogruluk_3sinif": 0.9445,
+    "dogruluk_ikili": 0.9541,
+    "ariza_yakalama_orani": 0.9685,
+    "yanlis_alarm_orani": 0.1611,
+    "n": 10780,
+    "sinif_f1": {
+     "N": 0.8024,
+     "MF1": 0.7893,
+     "MF2": 0.8186,
+     "MF3": 0.6677,
+     "MF4": 0.6601,
+     "PC1": 0.9856,
+     "PC2": 0.9992,
+     "PC3": 0.9288,
+     "PC4": 0.9202
+    },
+    "tahmin_dagilimi": {
+     "N": 0.1212,
+     "MF1": 0.08,
+     "MF2": 0.0868,
+     "MF3": 0.0765,
+     "MF4": 0.2082,
+     "PC1": 0.1078,
+     "PC2": 0.111,
+     "PC3": 0.1116,
+     "PC4": 0.0968
+    }
+   }
+  },
+  "B_blok_test": {
+   "fft_rf": {
+    "dogruluk_9sinif": 0.6247,
+    "makro_f1_9sinif": 0.6169,
+    "dogruluk_3sinif": 0.7871,
+    "dogruluk_ikili": 0.8993,
+    "ariza_yakalama_orani": 0.9644,
+    "yanlis_alarm_orani": 0.6227,
+    "n": 10790,
+    "sinif_f1": {
+     "N": 0.454,
+     "MF1": 0.433,
+     "MF2": 0.5371,
+     "MF3": 0.8126,
+     "MF4": 0.3939,
+     "PC1": 0.607,
+     "PC2": 0.9507,
+     "PC3": 0.6759,
+     "PC4": 0.6883
+    },
+    "tahmin_dagilimi": {
+     "N": 0.0735,
+     "MF1": 0.0913,
+     "MF2": 0.1234,
+     "MF3": 0.1105,
+     "MF4": 0.0892,
+     "PC1": 0.1282,
+     "PC2": 0.1068,
+     "PC3": 0.1373,
+     "PC4": 0.1398
+    }
+   },
+   "cnn_egitim_norm": {
+    "dogruluk_9sinif": 0.8432,
+    "makro_f1_9sinif": 0.844,
+    "dogruluk_3sinif": 0.926,
+    "dogruluk_ikili": 0.934,
+    "ariza_yakalama_orani": 0.9707,
+    "yanlis_alarm_orani": 0.3598,
+    "n": 10790,
+    "sinif_f1": {
+     "N": 0.683,
+     "MF1": 0.7766,
+     "MF2": 0.801,
+     "MF3": 0.9067,
+     "MF4": 0.6859,
+     "PC1": 0.9339,
+     "PC2": 0.9464,
+     "PC3": 0.95,
+     "PC4": 0.9128
+    },
+    "tahmin_dagilimi": {
+     "N": 0.0971,
+     "MF1": 0.1141,
+     "MF2": 0.104,
+     "MF3": 0.1114,
+     "MF4": 0.133,
+     "PC1": 0.1089,
+     "PC2": 0.0999,
+     "PC3": 0.1111,
+     "PC4": 0.1205
+    }
+   },
+   "cnn_hedef_norm": {
+    "dogruluk_9sinif": 0.7847,
+    "makro_f1_9sinif": 0.7753,
+    "dogruluk_3sinif": 0.9158,
+    "dogruluk_ikili": 0.9246,
+    "ariza_yakalama_orani": 0.9788,
+    "yanlis_alarm_orani": 0.51,
+    "n": 10790,
+    "sinif_f1": {
+     "N": 0.5905,
+     "MF1": 0.7185,
+     "MF2": 0.6477,
+     "MF3": 0.8243,
+     "MF4": 0.4861,
+     "PC1": 0.9362,
+     "PC2": 0.9497,
+     "PC3": 0.9339,
+     "PC4": 0.8909
+    },
+    "tahmin_dagilimi": {
+     "N": 0.0732,
+     "MF1": 0.1532,
+     "MF2": 0.1272,
+     "MF3": 0.1442,
+     "MF4": 0.0593,
+     "PC1": 0.1068,
+     "PC2": 0.1006,
+     "PC3": 0.1217,
+     "PC4": 0.1139
+    }
+   }
+  },
+  "C_tum": {
+   "fft_rf": {
+    "dogruluk_9sinif": 0.1471,
+    "makro_f1_9sinif": 0.1042,
+    "dogruluk_3sinif": 0.4138,
+    "dogruluk_ikili": 0.8073,
+    "ariza_yakalama_orani": 0.8907,
+    "yanlis_alarm_orani": 0.86,
+    "n": 54000,
+    "sinif_f1": {
+     "N": 0.139,
+     "MF1": 0.0723,
+     "MF2": 0.0651,
+     "MF3": 0.0229,
+     "MF4": 0.0236,
+     "PC1": 0.0249,
+     "PC2": 0.138,
+     "PC3": 0.2541,
+     "PC4": 0.1975
+    },
+    "tahmin_dagilimi": {
+     "N": 0.1127,
+     "MF1": 0.02,
+     "MF2": 0.0265,
+     "MF3": 0.0296,
+     "MF4": 0.0193,
+     "PC1": 0.0066,
+     "PC2": 0.0099,
+     "PC3": 0.2738,
+     "PC4": 0.5016
+    }
+   },
+   "cnn_egitim_norm": {
+    "dogruluk_9sinif": 0.3445,
+    "makro_f1_9sinif": 0.3348,
+    "dogruluk_3sinif": 0.6885,
+    "dogruluk_ikili": 0.8586,
+    "ariza_yakalama_orani": 0.9564,
+    "yanlis_alarm_orani": 0.9242,
+    "n": 54000,
+    "sinif_f1": {
+     "N": 0.1065,
+     "MF1": 0.1272,
+     "MF2": 0.1249,
+     "MF3": 0.1757,
+     "MF4": 0.1473,
+     "PC1": 0.7441,
+     "PC2": 0.9447,
+     "PC3": 0.4695,
+     "PC4": 0.1735
+    },
+    "tahmin_dagilimi": {
+     "N": 0.0472,
+     "MF1": 0.0913,
+     "MF2": 0.2325,
+     "MF3": 0.1196,
+     "MF4": 0.0551,
+     "PC1": 0.1117,
+     "PC2": 0.103,
+     "PC3": 0.1936,
+     "PC4": 0.046
+    }
+   },
+   "cnn_hedef_norm": {
+    "dogruluk_9sinif": 0.3262,
+    "makro_f1_9sinif": 0.3029,
+    "dogruluk_3sinif": 0.5892,
+    "dogruluk_ikili": 0.7651,
+    "ariza_yakalama_orani": 0.8222,
+    "yanlis_alarm_orani": 0.6912,
+    "n": 54000,
+    "sinif_f1": {
+     "N": 0.2261,
+     "MF1": 0.0953,
+     "MF2": 0.0335,
+     "MF3": 0.0099,
+     "MF4": 0.2391,
+     "PC1": 0.6319,
+     "PC2": 0.9568,
+     "PC3": 0.3148,
+     "PC4": 0.2188
+    },
+    "tahmin_dagilimi": {
+     "N": 0.1924,
+     "MF1": 0.0929,
+     "MF2": 0.0623,
+     "MF3": 0.0275,
+     "MF4": 0.1314,
+     "PC1": 0.1502,
+     "PC2": 0.1075,
+     "PC3": 0.1461,
+     "PC4": 0.0898
+    }
+   }
+  }
+ },
+ "sure_sn": 1299.4,
+ "donanim": {
+  "islemci": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+  "torch": "2.15.0+cpu",
+  "cihaz": "cpu"
+ }
+}
